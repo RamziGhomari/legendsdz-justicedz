@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>JS Bin</title>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محكمة مدينة Legends Dz - وزارة العدل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0a2342;
+            --secondary-color: #c5a572;
+            --accent-color: #2a4a6e;
+            --light-color: #f5f5f5;
+            --dark-color: #1a1a1a;
+            --text-color: #333;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo {
+            height: 70px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        .logo-subtext {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .gavel-logo {
+            height: 60px;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(10, 35, 66, 0.9), rgba(10, 35, 66, 0.8)), url('https://images.unsplash.com/photo-1589391886085-8b6b0ac72a1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 4rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        /* Sections */
+        .section-title {
+            color: var(--primary-color);
+            border-right: 5px solid var(--secondary-color);
+            padding-right: 1rem;
+            margin: 2.5rem 0 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary-color);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card h3 i {
+            color: var(--secondary-color);
+        }
+        
+        /* Location Section - Updated with Gallery */
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .location-info {
+            padding: 1rem;
+        }
+        
+        .court-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #ddd;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-caption {
+            padding: 1rem;
+            background-color: var(--white);
+            text-align: center;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .location-image {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border: 1px solid #ddd;
+        }
+        
+        /* Leadership */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .leader-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .leader-icon {
+            background-color: var(--light-color);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        .leader-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        .leader-position {
+            color: var(--secondary-color);
+            font-weight: 500;
+            margin-top: 0.3rem;
+        }
+        
+        /* Minister Signature */
+        .signature-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: linear-gradient(to right, #f9f9f9, #f0f0f0);
+            border-radius: 10px;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .signature-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            max-width: 600px;
+            margin-right: auto;
+            margin-left: 0;
+        }
+        
+        .signature-text {
+            text-align: right;
+            margin-bottom: 2rem;
+        }
+        
+        .signature-title {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .signature-subtitle {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+        
+        .signature-box {
+            position: relative;
+            margin-top: 1rem;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border: 1px solid #eaeaea;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .signature-image {
+            font-family: 'Brush Script MT', cursive, sans-serif;
+            font-size: 2.2rem;
+            color: #0a2342;
+            text-align: center;
+            padding: 1rem 0;
+            background: linear-gradient(to right, transparent, rgba(197, 165, 114, 0.1), transparent);
+        }
+        
+        .signature-line {
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--secondary-color), transparent);
+            margin: 0.5rem 0;
+        }
+        
+        .minister-name {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-top: 0.5rem;
+        }
+        
+        .minister-position {
+            text-align: center;
+            color: var(--accent-color);
+            font-size: 1rem;
+        }
+        
+        .seal-container {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .seal {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        /* Constitution */
+        .constitution-article {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1.5rem;
+        }
+        
+        .article-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .law-item {
+            margin-bottom: 1rem;
+            padding-right: 1rem;
+            border-right: 3px solid #eee;
+        }
+        
+        .law-title {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 0.3rem;
+        }
+        
+        /* Employment Info */
+        .employment-card {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-right: 5px solid var(--secondary-color);
+        }
+        
+        .days-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .day {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        /* Animated Gavel */
+        .animated-gavel-container {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .animated-gavel {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            animation: gavel-hit 3s infinite ease-in-out;
+        }
+        
+        .gavel-man {
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            background-color: #1a1a1a;
+            border-radius: 5px;
+            top: 10px;
+            left: 35px;
+            z-index: 2;
+        }
+        
+        .gavel-head {
+            position: absolute;
+            width: 70px;
+            height: 25px;
+            background-color: #8B4513;
+            border-radius: 3px;
+            top: 65px;
+            left: 25px;
+            transform-origin: top center;
+            animation: gavel-swing 3s infinite ease-in-out;
+            z-index: 1;
+        }
+        
+        .gavel-handle {
+            position: absolute;
+            width: 15px;
+            height: 50px;
+            background-color: #8B4513;
+            border-radius: 3px;
+            top: 15px;
+            left: 42.5px;
+            z-index: 1;
+        }
+        
+        .table {
+            position: absolute;
+            width: 100px;
+            height: 10px;
+            background-color: #654321;
+            border-radius: 3px;
+            bottom: 0;
+            left: 10px;
+        }
+        
+        @keyframes gavel-swing {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            30% {
+                transform: rotate(-30deg);
+            }
+            40% {
+                transform: rotate(5deg);
+            }
+            50% {
+                transform: rotate(-10deg);
+            }
+            60% {
+                transform: rotate(0deg);
+            }
+        }
+        
+        @keyframes gavel-hit {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            35% {
+                transform: translateY(10px);
+            }
+            45% {
+                transform: translateY(0);
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: var(--secondary-color);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-right: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .location-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .court-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container, .header-container, .footer-container {
+                padding: 0 1rem;
+            }
+            
+            .hero {
+                padding: 3rem 1rem;
+            }
+            
+            .leadership-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .signature-container {
+                margin: 0 auto;
+                align-items: center;
+            }
+            
+            .signature-text {
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .leadership-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .days-list {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="https://i.ibb.co/kVYt5gQV/a50305005cc640d77044be122a5a6594.png" alt="شعار وزارة العدل" class="logo">
+                <div>
+                    <div class="logo-text">محكمة مدينة Legends Dz</div>
+                    <div class="logo-subtext">وزارة العدل</div>
+                </div>
+                <img src="https://i.ibb.co/sJCZCCHJ/pngtree-brown-judge-hammer-for-international-justice-day-png-image-5764469.png" alt="مطرقة القاضي" class="gavel-logo">
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> عن المحكمة</a></li>
+                    <li><a href="#location"><i class="fas fa-map-marker-alt"></i> المقر والمرافق</a></li>
+                    <li><a href="#leaders"><i class="fas fa-user-tie"></i> القيادات</a></li>
+                    <li><a href="#constitution"><i class="fas fa-gavel"></i> الدستور</a></li>
+                    <li><a href="#employment"><i class="fas fa-briefcase"></i> التوظيف</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <h1>محكمة مدينة Legends Dz</h1>
+            <p>موقع رسمي تابع لوزارة العدل. نحن نلتزم بتطبيق القانون وضمان العدالة والمساواة لجميع المواطنين في مدينة Legends Dz.</p>
+            <p>هذا الموقع خاص بوزارة العدل وقوانينها الإدارية، ويعد المرجع القانوني المعتمد في المدينة.</p>
+            
+            <!-- Animated Gavel -->
+            <div class="animated-gavel-container">
+                <div class="animated-gavel">
+                    <div class="gavel-man"></div>
+                    <div class="gavel-head"></div>
+                    <div class="gavel-handle"></div>
+                    <div class="table"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">عن محكمتنا</h2>
+            <div class="card">
+                <h3><i class="fas fa-balance-scale"></i> مهمة المحكمة</h3>
+                <p>تأسست محكمة مدينة Legends Dz لتكون رمزاً للعدالة والنزاهة. نحن نعمل على تطبيق القانون وحماية حقوق المواطنين وضمان سير العدالة بكل شفافية ونزاهة.</p>
+                <p>تتكون محكمتنا من عدة أقسام متخصصة تنظر في مختلف أنواع القضايا، بدءاً من الجرائم البسيطة وحتى القضايا الكبرى التي تهدد أمن المدينة.</p>
+            </div>
+        </section>
+
+        <!-- Location Section - Updated with Court Images -->
+        <section id="location">
+            <h2 class="section-title">مقر المحكمة والمرافق</h2>
+            <div class="card">
+                <div class="location-container">
+                    <div class="location-info">
+                        <h3><i class="fas fa-building"></i> مقر وزارة العدل</h3>
+                        <p>يقع مقر وزارة العدل في قلب مدينة Legends Dz، في مبنى مصمم خصيصاً ليكون مركزاً للعدالة والقانون.</p>
+                        <p>تم تجهيز المبنى بأحدث التقنيات لتسهيل العمل القضائي والإداري، ويضم قاعات محكمة مجهزة، ومكاتب للقضاة والمحامين، وغرف للاجتماعات والتحقيقات.</p>
+                        <p>يمكن الوصول إلى الوزارة بسهولة من جميع أنحاء المدينة، وهي مفتوحة للجمهور خلال ساعات العمل الرسمية.</p>
+                    </div>
+                    <div>
+                        <img src="https://i.ibb.co/KprQCv0D/Screenshot-2025-12-26-162935.png" alt="مقر وزارة العدل" class="location-image">
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 2rem; color: var(--primary-color);"><i class="fas fa-images"></i> معرض محكمة مدينة Legends Dz</h3>
+                <p>تعرف على مرافق محكمتنا من خلال الصور التالية:</p>
+                
+                <div class="court-gallery">
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/CrNGTJ5/54545454.png" alt="مبنى المحكمة الخارجي" class="gallery-image">
+                        <div class="gallery-caption">المبنى الرئيسي للمحكمة</div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/rGdZ2qK8/Screenshot-2025-12-26-170522.png" alt="داخل المحكمة" class="gallery-image">
+                        <div class="gallery-caption">قاعة الاستقبال الرئيسية</div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/HQ8nT5V/Screenshot-2025-12-26-170613.png" alt="قاعة المحاكمة" class="gallery-image">
+                        <div class="gallery-caption">قاعة المحاكمة الرئيسية</div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <div style="height: 200px; background: linear-gradient(to bottom right, var(--primary-color), var(--accent-color)); display: flex; align-items: center; justify-content: center;">
+                            <div style="text-align: center; color: white; padding: 1rem;">
+                                <i class="fas fa-balance-scale" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></i>
+                                <div>رمز العدالة والنزاهة</div>
+                            </div>
+                        </div>
+                        <div class="gallery-caption">شعار العدالة</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 8px; border-right: 4px solid var(--secondary-color);">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> معلومات عن قاعة المحاكمة</h4>
+                    <p>قاعة المحاكمة الرئيسية مصممة لتوفير بيئة مناسبة لإجراء المحاكمات بكل نزاهة وشفافية. تحتوي القاعة على:</p>
+                    <ul style="margin-top: 0.5rem; padding-right: 1.5rem;">
+                        <li>منصة القضاة والمحكمة</li>
+                        <li>مقاعد للمحامين والمدعين العامين</li>
+                        <li>مكان للمتهمين بحضور حراس المحكمة</li>
+                        <li>مقاعد للجمهور والصحفيين</li>
+                        <li>نظام صوتي وبصري متطور</li>
+                        <li>غرف للشهود والمحلفين</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership Section -->
+        <section id="leaders">
+            <h2 class="section-title">قيادة وزارة العدل</h2>
+            <div class="leadership-grid">
+                <div class="leader-card">
+                    <div class="leader-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="leader-name">Red John</div>
+                    <div class="leader-position">وزير العدل</div>
+                </div>
+                
+                <div class="leader-card">
+                    <div class="leader-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <div class="leader-name">Raad</div>
+                    <div class="leader-position">رئيس المحكمة</div>
+                </div>
+                
+                <div class="leader-card">
+                    <div class="leader-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="leader-name">Ismail Abbou</div>
+                    <div class="leader-position">نائب رئيس المحكمة</div>
+                </div>
+                
+                <div class="leader-card">
+                    <div class="leader-icon">
+                        <i class="fas fa-scale-balanced"></i>
+                    </div>
+                    <div class="leader-name">Cosmos</div>
+                    <div class="leader-position">نائب وزير العدل</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-users"></i> فريق المحكمة</h3>
+                <p>تعمل تحت إشراف هذه القيادات مجموعة من المحامين المتميزين، وحراس المحكمة، والموظفين الإداريين الذين يعملون بجد لضمان سير العدالة بكفاءة واحترافية.</p>
+                <p>يتم اختيار جميع العاملين في المحكمة بعناية فائقة لضمان التزامهم بأعلى معايير النزاهة والكفاءة المهنية.</p>
+            </div>
+        </section>
+
+        <!-- Minister Signature Section -->
+        <section class="signature-section">
+            <div class="signature-container">
+                <div class="signature-text">
+                    <div class="signature-title">توقيع وزير العدل</div>
+                    <div class="signature-subtitle">ختم وتوقيع معتمد من وزارة العدل</div>
+                </div>
+                
+                <div class="signature-box">
+                    <div class="seal-container">
+                        <div class="seal">
+                            <i class="fas fa-seal"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="signature-image">
+                        Red John
+                    </div>
+                    
+                    <div class="signature-line"></div>
+                    
+                    <div class="minister-name">Red John</div>
+                    <div class="minister-position">وزير العدل - محكمة مدينة Legends Dz</div>
+                    
+                    <div style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: #666;">
+                        تم التوقيع والتأييد بتاريخ: 26/12/2025
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Constitution Section -->
+        <section id="constitution">
+            <h2 class="section-title">دستور محكمة سيرفر Legends Dz</h2>
+            
+            <div class="card">
+                <div class="constitution-article">
+                    <h3 class="article-title"><i class="fas fa-article"></i> المادة 1: هيكل المحكمة</h3>
+                    <div class="law-item">
+                        <div class="law-title">المحكمة العليا</div>
+                        <p>أعلى سلطة قضائية، تنظر في القضايا الكبرى والاستئنافات.</p>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-title">المحكمة الجزائية</div>
+                        <p>تنظر في الجرائم (قتل، سرقة، إطلاق نار).</p>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-title">محكمة المرور</div>
+                        <p>تنظر في مخالفات السرعة، حوادث السير.</p>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-title">النيابة العامة</div>
+                        <p>تمثل الاتهام (النيابة) وتحقق في القضايا.</p>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-title">نقابة المحامين</div>
+                        <p>تمثل الدفاع عن المتهمين.</p>
+                    </div>
+                </div>
+                
+                <div class="constitution-article">
+                    <h3 class="article-title"><i class="fas fa-article"></i> المادة 2: إجراءات المحاكمة</h3>
+                    <div class="law-item">
+                        <div class="law-title">التوقيف</div>
+                        <p>يجب أن يكون للمشتبه به سبب واضح (مشاهدة جريمة، بلاغ).</p>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-title">التقارير</div>
+                        <p>يقدم الضابط تقريرًا مفصلًا مع أدلة (لقطات شاشة / فيديو / شهود).</p>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-title">جلسة المحكمة</div>
+                        <p>يُحدد موعد الجلسة خلال 24 ساعة من التوقيف.</p>
+                        <p>يحق للمتهم طلب محامٍ (إن لم يكن لديه، تُعين المحكمة محاميًا).</p>
+                        <p>تُعرض الأدلة من النيابة والدفاع.</p>
+                        <p>القاضي يصدر الحكم بناءً على الأدلة.</p>
+                    </div>
+                </div>
+                
+                <div class="constitution-article">
+                    <h3 class="article-title"><i class="fas fa-article"></i> المادة 3: قوانين خاصة بالشرطة</h3>
+                    <div class="law-item">
+                        <div class="law-title">التلبُّس بالجريمة</div>
+                        <p>يجب على الشرطة إثبات أنهم شاهدوا الجريمة مباشرة أو لديهم بلاغ موثق.</p>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-title">التحذير قبل إطلاق النار</div>
+                        <p>في غير حالات الدفاع عن النفس، يجب تحذير المجرم قبل إطلاق النار.</p>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-title">مصادرة الأملاك</div>
+                        <p>فقط إذا كانت مستخدمة في جريمة (مثل سيارة هروب).</p>
+                    </div>
+                </div>
+                
+                <div class="constitution-article">
+                    <h3 class="article-title"><i class="fas fa-article"></i> المادة 4: حقوق المواطنين</h3>
+                    <div class="law-item">
+                        <div class="law-title">حق الصمت</div>
+                        <p>يمكن للمتهم عدم الإجابة إلا بحضور محامٍ.</p>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-title">حق الاستئناف</div>
+                        <p>يمكن الاستئناف خلال 48 ساعة إذا ظهرت أدلة جديدة.</p>
+                    </div>
+                    <div class="law-item">
+                        <div class="law-title">الحماية من التوقيف العشوائي</div>
+                        <p>لا يجوز توقيف مواطن بدون سبب.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employment Section -->
+        <section id="employment">
+            <h2 class="section-title">فرص التوظيف في المحكمة</h2>
+            <div class="card employment-card">
+                <h3><i class="fas fa-briefcase"></i> مواعيد التوظيف المفتوح</h3>
+                <p>تفتح محكمة مدينة Legends Dz أبوابها للتوظيف في الأيام التالية من كل أسبوع:</p>
+                <div class="days-list">
+                    <div class="day">الأحد</div>
+                    <div class="day">الثلاثاء</div>
+                    <div class="day">الخميس</div>
+                    <div class="day">السبت</div>
+                </div>
+                <p style="margin-top: 1.5rem;">نرحب بالمتقدمين المؤهلين للانضمام إلى فريق العمل في المحكمة في مختلف التخصصات القانونية والإدارية والأمنية.</p>
+                <p>يجب على المتقدمين استيفاء الشروط التالية: الجدية في العمل، الالتزام بالقوانين، الخبرة في المجال، وعدم وجود سوابق جنائية.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div>
+                    <img src="https://i.ibb.co/kVYt5gQV/a50305005cc640d77044be122a5a6594.png" alt="شعار وزارة العدل" class="footer-logo">
+                    <p>محكمة مدينة Legends Dz</p>
+                    <p>وزارة العدل</p>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-chevron-left"></i><a href="#home">الرئيسية</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#about">عن المحكمة</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#location">المقر والمرافق</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#leaders">القيادات</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#constitution">الدستور</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#employment">التوظيف</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">معلومات الاتصال</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> مدينة Legends Dz</li>
+                        <li><i class="fas fa-phone"></i> تجدون رقم الهاتف في تطبيق Service</li>
+                        <li><i class="fas fa-envelope"></i> legendsdz@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> أيام العمل: من الأحد إلى الخميس</li>
+                        <li><i class="fas fa-external-link-alt"></i> ساعات العمل: 8:00 صباحاً - 4:00 مساءً</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2025 محكمة مدينة Legends Dz - وزارة العدل</p>
+                <p>هذا الموقع رسمي وتابع لوزارة العدل</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .footer-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Add animation to cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards, signature section and gallery items
+        document.querySelectorAll('.card, .leader-card, .signature-section, .gallery-item').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(element);
+        });
+        
+        // Animated gavel interaction
+        const animatedGavel = document.querySelector('.animated-gavel');
+        
+        if(animatedGavel) {
+            animatedGavel.addEventListener('mouseenter', function() {
+                this.style.animationPlayState = 'running';
+            });
+            
+            animatedGavel.addEventListener('mouseleave', function() {
+                this.style.animationPlayState = 'running';
+            });
+        }
+        
+        // Signature animation
+        const signatureImage = document.querySelector('.signature-image');
+        if(signatureImage) {
+            // Add subtle animation to signature
+            signatureImage.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            signatureImage.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        }
+        
+        // Gallery image hover effect
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                const img = this.querySelector('img');
+                if(img) {
+                    img.style.transform = 'scale(1.05)';
+                    img.style.transition = 'transform 0.3s ease';
+                }
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                const img = this.querySelector('img');
+                if(img) {
+                    img.style.transform = 'scale(1)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>
